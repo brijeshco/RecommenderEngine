@@ -1,3 +1,5 @@
+import { Link } from "wouter";
+
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white">
@@ -31,20 +33,20 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4">Platform</h3>
             <ul className="space-y-2">
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">How it Works</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">For Publishers</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Categories</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Top Newsletters</a></li>
+              <li><Link href="/about" className="text-gray-300 hover:text-white transition-colors">How it Works</Link></li>
+              <li><Link href="/about" className="text-gray-300 hover:text-white transition-colors">For Publishers</Link></li>
+              <li><Link href="/categories" className="text-gray-300 hover:text-white transition-colors">Categories</Link></li>
+              <li><Link href="/discover" className="text-gray-300 hover:text-white transition-colors">Top Newsletters</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-lg font-semibold mb-4">Support</h3>
             <ul className="space-y-2">
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Help Center</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Contact Us</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+              <li><Link href="/about" className="text-gray-300 hover:text-white transition-colors">Help Center</Link></li>
+              <li><Link href="/about" className="text-gray-300 hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link href="/about" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/about" className="text-gray-300 hover:text-white transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
         </div>

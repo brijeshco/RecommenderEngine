@@ -180,6 +180,51 @@ export class MemStorage implements IStorage {
       const id = randomUUID();
       this.testimonials.set(id, { ...testimonial, id, createdAt: new Date() });
     });
+
+    // Seed reviews
+    const reviewsData = [
+      {
+        newsletterId: Array.from(this.newsletters.keys())[0],
+        reviewerName: "Alex Thompson",
+        rating: 5,
+        content: "Design Weekly has completely transformed how I stay updated with design trends. The curated content is always high-quality and relevant to my work as a UX designer."
+      },
+      {
+        newsletterId: Array.from(this.newsletters.keys())[0],
+        reviewerName: "Maria Garcia",
+        rating: 4,
+        content: "Great newsletter with excellent design inspiration. Sometimes I wish it covered more about design tools and workflows, but overall very satisfied."
+      },
+      {
+        newsletterId: Array.from(this.newsletters.keys())[1],
+        reviewerName: "James Wilson",
+        rating: 5,
+        content: "As a digital nomad, Wanderlust Weekly is my go-to source for discovering new destinations. The hidden gems they feature are absolutely amazing!"
+      },
+      {
+        newsletterId: Array.from(this.newsletters.keys())[2],
+        reviewerName: "Sarah Kim",
+        rating: 5,
+        content: "Startup Insider provides incredible insights into the startup world. The growth strategies they share have helped me scale my own business."
+      },
+      {
+        newsletterId: Array.from(this.newsletters.keys())[3],
+        reviewerName: "Dr. Michael Brown",
+        rating: 5,
+        content: "Evidence-based content that I can trust. Dr. Maya's approach to wellness is both practical and scientifically sound."
+      },
+      {
+        newsletterId: Array.from(this.newsletters.keys())[4],
+        reviewerName: "Jennifer Lee",
+        rating: 4,
+        content: "Financial Freedom has helped me understand investing better. The market insights are particularly valuable for long-term planning."
+      }
+    ];
+
+    reviewsData.forEach(review => {
+      const id = randomUUID();
+      this.reviews.set(id, { ...review, id, createdAt: new Date() });
+    });
   }
 
   async getNewsletters(): Promise<Newsletter[]> {

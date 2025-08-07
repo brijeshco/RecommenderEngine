@@ -29,8 +29,8 @@ export const preferences = pgTable("preferences", {
 export const reviews = pgTable("reviews", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   newsletterId: varchar("newsletter_id").references(() => newsletters.id).notNull(),
-  authorName: text("author_name").notNull(),
-  authorTitle: text("author_title"),
+  reviewerName: text("reviewer_name").notNull(),
+  reviewerTitle: text("reviewer_title"),
   rating: integer("rating").notNull(),
   content: text("content").notNull(),
   createdAt: timestamp("created_at").defaultNow(),

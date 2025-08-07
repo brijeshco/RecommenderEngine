@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiscoverMail - Personalized Newsletter Recommendations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#7C3AED',
+                        accent: '#059669',
+                        warning: '#D97706',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="font-inter bg-gray-50 text-gray-900">
+    
+    <!-- @COMPONENT: Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-envelope-open-text text-2xl text-primary"></i>
+                    <span class="text-xl font-bold text-gray-900">DiscoverMail</span>
+                </div>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">Discover</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">Categories</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">Reviews</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">About</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: Hero Section -->
+    <section class="bg-gradient-to-br from-primary to-secondary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Discover Newsletters That <span class="text-yellow-300">Match Your Interests</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-blue-100 leading-relaxed">
+                    Get personalized recommendations based on your preferences. Join thousands who trust our curated newsletter discovery platform.
+                </p>
+                
+                <!-- Newsletter Signup Form -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-2xl mx-auto">
+                    <h3 class="text-2xl font-semibold mb-6">Start Your Discovery Journey</h3>
+                    <form class="space-y-4" data-implementation="Should validate email and collect preferences">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <input 
+                                type="email" 
+                                placeholder="Enter your email address" 
+                                class="flex-1 px-4 py-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-yellow-300"
+                                data-bind="user.email"
+                                data-mock="true"
+                            />
+                            <button 
+                                type="submit" 
+                                class="bg-yellow-400 text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors"
+                                data-event="click:handleEmailSubmit"
+                            >
+                                Get Started
+                            </button>
+                        </div>
+                        <p class="text-sm text-blue-100">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            We respect your privacy. Unsubscribe at any time.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: Preference Selection -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Tell Us What You Love
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Select your interests to get personalized newsletter recommendations tailored just for you.
+                </p>
+            </div>
+
+            <!-- @STATE: selectedPreferences:array = [] -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                <!-- @MAP: preferences.map(pref => ( -->
+                <button class="group p-6 bg-gray-50 hover:bg-primary hover:text-white rounded-xl transition-all duration-200 border-2 border-transparent hover:border-primary" data-event="click:togglePreference" data-mock="true">
+                    <div class="text-center">
+                        <i class="fas fa-laptop-code text-3xl mb-3 text-primary group-hover:text-white"></i>
+                        <h3 class="font-semibold text-gray-900 group-hover:text-white">Technology</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-white/80 mt-1">Dev & Startups</p>
+                    </div>
+                </button>
+
+                <button class="group p-6 bg-gray-50 hover:bg-primary hover:text-white rounded-xl transition-all duration-200 border-2 border-transparent hover:border-primary" data-event="click:togglePreference" data-mock="true">
+                    <div class="text-center">
+                        <i class="fas fa-chart-line text-3xl mb-3 text-primary group-hover:text-white"></i>
+                        <h3 class="font-semibold text-gray-900 group-hover:text-white">Business</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-white/80 mt-1">Finance & Growth</p>
+                    </div>
+                </button>
+
+                <button class="group p-6 bg-primary text-white rounded-xl transition-all duration-200 border-2 border-primary" data-event="click:togglePreference" data-mock="true">
+                    <div class="text-center">
+                        <i class="fas fa-palette text-3xl mb-3"></i>
+                        <h3 class="font-semibold">Design</h3>
+                        <p class="text-sm text-white/80 mt-1">UI/UX & Creative</p>
+                    </div>
+                </button>
+
+                <button class="group p-6 bg-gray-50 hover:bg-primary hover:text-white rounded-xl transition-all duration-200 border-2 border-transparent hover:border-primary" data-event="click:togglePreference" data-mock="true">
+                    <div class="text-center">
+                        <i class="fas fa-heart text-3xl mb-3 text-primary group-hover:text-white"></i>
+                        <h3 class="font-semibold text-gray-900 group-hover:text-white">Health</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-white/80 mt-1">Wellness & Fitness</p>
+                    </div>
+                </button>
+
+                <button class="group p-6 bg-gray-50 hover:bg-primary hover:text-white rounded-xl transition-all duration-200 border-2 border-transparent hover:border-primary" data-event="click:togglePreference" data-mock="true">
+                    <div class="text-center">
+                        <i class="fas fa-graduation-cap text-3xl mb-3 text-primary group-hover:text-white"></i>
+                        <h3 class="font-semibold text-gray-900 group-hover:text-white">Education</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-white/80 mt-1">Learning & Skills</p>
+                    </div>
+                </button>
+
+                <button class="group p-6 bg-secondary text-white rounded-xl transition-all duration-200 border-2 border-secondary" data-event="click:togglePreference" data-mock="true">
+                    <div class="text-center">
+                        <i class="fas fa-seedling text-3xl mb-3"></i>
+                        <h3 class="font-semibold">Lifestyle</h3>
+                        <p class="text-sm text-white/80 mt-1">Travel & Culture</p>
+                    </div>
+                </button>
+
+                <button class="group p-6 bg-gray-50 hover:bg-primary hover:text-white rounded-xl transition-all duration-200 border-2 border-transparent hover:border-primary" data-event="click:togglePreference" data-mock="true">
+                    <div class="text-center">
+                        <i class="fas fa-newspaper text-3xl mb-3 text-primary group-hover:text-white"></i>
+                        <h3 class="font-semibold text-gray-900 group-hover:text-white">News</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-white/80 mt-1">Politics & World</p>
+                    </div>
+                </button>
+
+                <button class="group p-6 bg-gray-50 hover:bg-primary hover:text-white rounded-xl transition-all duration-200 border-2 border-transparent hover:border-primary" data-event="click:togglePreference" data-mock="true">
+                    <div class="text-center">
+                        <i class="fas fa-gamepad text-3xl mb-3 text-primary group-hover:text-white"></i>
+                        <h3 class="font-semibold text-gray-900 group-hover:text-white">Gaming</h3>
+                        <p class="text-sm text-gray-600 group-hover:text-white/80 mt-1">Reviews & News</p>
+                    </div>
+                </button>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <div class="text-center mt-8">
+                <button class="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors" data-event="click:savePreferences">
+                    <i class="fas fa-check mr-2"></i>
+                    Save My Preferences
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Preference Selection -->
+
+    <!-- @COMPONENT: Search and Filter Bar -->
+    <section class="py-8 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div class="flex-1 max-w-xl">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input 
+                            type="text" 
+                            placeholder="Search newsletters by name, topic, or author..."
+                            class="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                            data-bind="searchQuery"
+                            data-mock="true"
+                        />
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <select class="px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" data-event="change:filterByCategory">
+                        <option data-mock="true">All Categories</option>
+                        <option data-mock="true">Technology</option>
+                        <option data-mock="true">Business</option>
+                        <option data-mock="true">Design</option>
+                        <option data-mock="true">Health</option>
+                    </select>
+                    <select class="px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" data-event="change:sortBy">
+                        <option data-mock="true">Most Popular</option>
+                        <option data-mock="true">Highest Rated</option>
+                        <option data-mock="true">Newest</option>
+                        <option data-mock="true">Most Reviewed</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Search and Filter Bar -->
+
+    <!-- @COMPONENT: Personalized Recommendations -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    <i class="fas fa-magic mr-3 text-secondary"></i>
+                    Your Personalized Recommendations
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Based on your interests in Design and Lifestyle, here are newsletters we think you'll love.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- @MAP: recommendations.map(newsletter => ( -->
+                
+                <!-- Newsletter Card 1 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group" data-mock="true">
+                    <!-- Modern workspace with design tools and coffee -->
+                    <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=300" alt="Design workspace with laptop and creative tools" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm font-medium">Design</span>
+                            <div class="flex items-center space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 ml-1 text-sm">4.9</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-2" data-bind="newsletter.title">Design Weekly</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2" data-bind="newsletter.description">The best design trends, tools, and inspiration delivered every Tuesday. Trusted by 50K+ designers worldwide.</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                    DW
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900" data-bind="newsletter.author">Sarah Chen</p>
+                                    <p class="text-sm text-gray-500" data-bind="newsletter.frequency">Weekly</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-500" data-bind="newsletter.subscriberCount">50.2K subscribers</p>
+                                <p class="text-sm text-accent font-medium" data-bind="newsletter.reviewCount">1,247 reviews</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-event="click:subscribeToNewsletter">
+                                <i class="fas fa-plus mr-2"></i>Subscribe
+                            </button>
+                            <button class="p-2 text-gray-400 hover:text-red-500 transition-colors" data-event="click:toggleFavorite">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Card 2 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group" data-mock="true">
+                    <!-- Beautiful travel destination with mountains and lake -->
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=300" alt="Scenic mountain lake landscape for travel content" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Lifestyle</span>
+                            <div class="flex items-center space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="text-gray-600 ml-1 text-sm">4.7</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-2" data-bind="newsletter.title">Wanderlust Weekly</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2" data-bind="newsletter.description">Discover hidden gems, travel tips, and cultural insights from around the world. Perfect for digital nomads and travel enthusiasts.</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gradient-to-r from-green-400 to-blue-400 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                    WW
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900" data-bind="newsletter.author">Marcus Rivera</p>
+                                    <p class="text-sm text-gray-500" data-bind="newsletter.frequency">Weekly</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-500" data-bind="newsletter.subscriberCount">32.8K subscribers</p>
+                                <p class="text-sm text-accent font-medium" data-bind="newsletter.reviewCount">892 reviews</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-event="click:subscribeToNewsletter">
+                                <i class="fas fa-plus mr-2"></i>Subscribe
+                            </button>
+                            <button class="p-2 text-red-500 hover:text-red-600 transition-colors" data-event="click:toggleFavorite">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Card 3 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group" data-mock="true">
+                    <!-- Modern tech startup office environment -->
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=300" alt="Modern startup office with people collaborating" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Technology</span>
+                            <div class="flex items-center space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 ml-1 text-sm">4.8</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-2" data-bind="newsletter.title">Startup Insider</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2" data-bind="newsletter.description">Inside stories from successful startups, funding news, and actionable growth strategies. Essential reading for entrepreneurs.</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                    SI
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900" data-bind="newsletter.author">Alex Kim</p>
+                                    <p class="text-sm text-gray-500" data-bind="newsletter.frequency">Bi-weekly</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-500" data-bind="newsletter.subscriberCount">78.5K subscribers</p>
+                                <p class="text-sm text-accent font-medium" data-bind="newsletter.reviewCount">2,156 reviews</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-event="click:subscribeToNewsletter">
+                                <i class="fas fa-plus mr-2"></i>Subscribe
+                            </button>
+                            <button class="p-2 text-gray-400 hover:text-red-500 transition-colors" data-event="click:toggleFavorite">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Card 4 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group" data-mock="true">
+                    <!-- Healthy food and fitness lifestyle -->
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=300" alt="Healthy food ingredients and nutrition concept" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Health</span>
+                            <div class="flex items-center space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 ml-1 text-sm">4.9</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-2" data-bind="newsletter.title">Wellness Weekly</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2" data-bind="newsletter.description">Evidence-based nutrition tips, workout routines, and mental health strategies for a balanced lifestyle.</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gradient-to-r from-green-400 to-teal-400 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                    WW
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900" data-bind="newsletter.author">Dr. Maya Patel</p>
+                                    <p class="text-sm text-gray-500" data-bind="newsletter.frequency">Weekly</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-500" data-bind="newsletter.subscriberCount">45.3K subscribers</p>
+                                <p class="text-sm text-accent font-medium" data-bind="newsletter.reviewCount">1,567 reviews</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-event="click:subscribeToNewsletter">
+                                <i class="fas fa-plus mr-2"></i>Subscribe
+                            </button>
+                            <button class="p-2 text-gray-400 hover:text-red-500 transition-colors" data-event="click:toggleFavorite">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Card 5 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group" data-mock="true">
+                    <!-- Business and finance concept -->
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=300" alt="Business charts and financial analysis" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium">Business</span>
+                            <div class="flex items-center space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="text-gray-600 ml-1 text-sm">4.6</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-2" data-bind="newsletter.title">Financial Freedom</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2" data-bind="newsletter.description">Smart investing strategies, market insights, and personal finance tips to build long-term wealth.</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                    FF
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900" data-bind="newsletter.author">Robert Chen</p>
+                                    <p class="text-sm text-gray-500" data-bind="newsletter.frequency">Bi-weekly</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-500" data-bind="newsletter.subscriberCount">62.1K subscribers</p>
+                                <p class="text-sm text-accent font-medium" data-bind="newsletter.reviewCount">1,823 reviews</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-event="click:subscribeToNewsletter">
+                                <i class="fas fa-plus mr-2"></i>Subscribe
+                            </button>
+                            <button class="p-2 text-gray-400 hover:text-red-500 transition-colors" data-event="click:toggleFavorite">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Card 6 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group" data-mock="true">
+                    <!-- Education and learning concept -->
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=300" alt="Open books and learning materials on wooden table" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-medium">Education</span>
+                            <div class="flex items-center space-x-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 ml-1 text-sm">4.8</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-2" data-bind="newsletter.title">Learning Digest</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2" data-bind="newsletter.description">Curated courses, skill-building resources, and educational insights to accelerate your personal growth.</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                    LD
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900" data-bind="newsletter.author">Emma Thompson</p>
+                                    <p class="text-sm text-gray-500" data-bind="newsletter.frequency">Weekly</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-500" data-bind="newsletter.subscriberCount">38.7K subscribers</p>
+                                <p class="text-sm text-accent font-medium" data-bind="newsletter.reviewCount">1,092 reviews</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-event="click:subscribeToNewsletter">
+                                <i class="fas fa-plus mr-2"></i>Subscribe
+                            </button>
+                            <button class="p-2 text-gray-400 hover:text-red-500 transition-colors" data-event="click:toggleFavorite">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="bg-gray-100 text-gray-700 px-8 py-3 rounded-lg hover:bg-gray-200 transition-colors font-medium" data-event="click:loadMoreRecommendations">
+                    <i class="fas fa-plus mr-2"></i>
+                    Load More Recommendations
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Personalized Recommendations -->
+
+    <!-- @COMPONENT: User Reviews Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    What Our Community Says
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Real reviews from newsletter subscribers who found their perfect content through our platform.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- @MAP: reviews.map(review => ( -->
+                
+                <!-- Review Card 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100" data-mock="true">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-1 text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500" data-bind="review.date">2 days ago</span>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-4 leading-relaxed" data-bind="review.content">"Design Weekly has completely transformed how I stay updated with design trends. The content is always high-quality and actionable. Highly recommend!"</p>
+                    
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold">
+                            JD
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900" data-bind="review.author">Jessica Davis</p>
+                            <p class="text-sm text-gray-500" data-bind="review.title">UX Designer</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <p class="text-sm text-gray-600">
+                            <i class="fas fa-envelope mr-1 text-secondary"></i>
+                            Review for: <span class="font-medium" data-bind="review.newsletter">Design Weekly</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100" data-mock="true">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-1 text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500" data-bind="review.date">5 days ago</span>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-4 leading-relaxed" data-bind="review.content">"Found some amazing travel newsletters through this platform. The personalization really works - every recommendation feels tailored to my interests."</p>
+                    
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-400 rounded-full flex items-center justify-center text-white font-bold">
+                            MR
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900" data-bind="review.author">Michael Rodriguez</p>
+                            <p class="text-sm text-gray-500" data-bind="review.title">Digital Nomad</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <p class="text-sm text-gray-600">
+                            <i class="fas fa-envelope mr-1 text-secondary"></i>
+                            Review for: <span class="font-medium" data-bind="review.newsletter">Wanderlust Weekly</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100" data-mock="true">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-1 text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500" data-bind="review.date">1 week ago</span>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-4 leading-relaxed" data-bind="review.content">"The startup insights from Startup Insider are incredible. As a first-time founder, these newsletters have been invaluable for learning from others' experiences."</p>
+                    
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold">
+                            AK
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900" data-bind="review.author">Alex Kim</p>
+                            <p class="text-sm text-gray-500" data-bind="review.title">Startup Founder</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <p class="text-sm text-gray-600">
+                            <i class="fas fa-envelope mr-1 text-secondary"></i>
+                            Review for: <span class="font-medium" data-bind="review.newsletter">Startup Insider</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <!-- Review Submission Form -->
+            <div class="bg-white rounded-2xl p-8 max-w-3xl mx-auto shadow-lg">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">
+                    <i class="fas fa-pen mr-2 text-secondary"></i>
+                    Share Your Experience
+                </h3>
+                
+                <form class="space-y-6" data-implementation="Should validate and submit review data">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Newsletter Name</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" data-bind="review.newsletterName">
+                                <option data-mock="true">Select a newsletter...</option>
+                                <option data-mock="true">Design Weekly</option>
+                                <option data-mock="true">Wanderlust Weekly</option>
+                                <option data-mock="true">Startup Insider</option>
+                                <option data-mock="true">Wellness Weekly</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Rating</label>
+                            <div class="flex items-center space-x-2">
+                                <!-- @FUNCTIONALITY: Implement interactive star rating system -->
+                                <button type="button" class="text-2xl text-yellow-400 hover:text-yellow-500 transition-colors" data-event="click:setRating" data-value="1">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <button type="button" class="text-2xl text-yellow-400 hover:text-yellow-500 transition-colors" data-event="click:setRating" data-value="2">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <button type="button" class="text-2xl text-yellow-400 hover:text-yellow-500 transition-colors" data-event="click:setRating" data-value="3">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <button type="button" class="text-2xl text-yellow-400 hover:text-yellow-500 transition-colors" data-event="click:setRating" data-value="4">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <button type="button" class="text-2xl text-gray-300 hover:text-yellow-500 transition-colors" data-event="click:setRating" data-value="5">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <span class="text-sm text-gray-600 ml-2">4 out of 5 stars</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Your Review</label>
+                        <textarea 
+                            rows="4" 
+                            placeholder="Share your experience with this newsletter..."
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                            data-bind="review.content"
+                            data-mock="true"
+                        ></textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                            <input 
+                                type="text" 
+                                placeholder="Enter your name"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                                data-bind="review.authorName"
+                                data-mock="true"
+                            />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Title (Optional)</label>
+                            <input 
+                                type="text" 
+                                placeholder="e.g., Designer, Developer"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                                data-bind="review.authorTitle"
+                                data-mock="true"
+                            />
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button 
+                            type="submit" 
+                            class="bg-secondary text-white px-8 py-3 rounded-lg hover:bg-purple-700 transition-colors font-medium"
+                            data-event="click:submitReview"
+                        >
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Submit Review
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: User Reviews Section -->
+
+    <!-- @COMPONENT: Testimonials -->
+    <section class="py-16 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Trusted by Thousands of Newsletter Enthusiasts
+                </h2>
+                <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+                    Join our growing community of readers who have discovered their perfect newsletters through our platform.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- @MAP: testimonials.map(testimonial => ( -->
+                
+                <!-- Testimonial 1 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20" data-mock="true">
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center space-x-1 text-yellow-300">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <blockquote class="text-lg leading-relaxed mb-6" data-bind="testimonial.content">
+                        "This platform revolutionized how I discover content. The personalization is spot-on, and I've found newsletters I never would have discovered otherwise."
+                    </blockquote>
+                    
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            SJ
+                        </div>
+                        <div>
+                            <p class="font-semibold" data-bind="testimonial.author">Sarah Johnson</p>
+                            <p class="text-blue-200 text-sm" data-bind="testimonial.title">Product Manager at TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20" data-mock="true">
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center space-x-1 text-yellow-300">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <blockquote class="text-lg leading-relaxed mb-6" data-bind="testimonial.content">
+                        "Finally, a newsletter discovery platform that actually understands my interests. The quality of recommendations keeps getting better over time."
+                    </blockquote>
+                    
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-teal-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            DM
+                        </div>
+                        <div>
+                            <p class="font-semibold" data-bind="testimonial.author">David Martinez</p>
+                            <p class="text-blue-200 text-sm" data-bind="testimonial.title">Freelance Developer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20" data-mock="true">
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center space-x-1 text-yellow-300">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <blockquote class="text-lg leading-relaxed mb-6" data-bind="testimonial.content">
+                        "The community reviews are incredibly helpful. I can trust the recommendations because they come from real users with similar interests to mine."
+                    </blockquote>
+                    
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            LW
+                        </div>
+                        <div>
+                            <p class="font-semibold" data-bind="testimonial.author">Lisa Wang</p>
+                            <p class="text-blue-200 text-sm" data-bind="testimonial.title">Marketing Director</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <!-- Statistics -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold mb-2" data-bind="stats.totalUsers">50,000+</div>
+                    <div class="text-blue-200">Active Users</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2" data-bind="stats.newslettersListed">2,500+</div>
+                    <div class="text-blue-200">Newsletters Listed</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2" data-bind="stats.reviewsSubmitted">15,000+</div>
+                    <div class="text-blue-200">Reviews Submitted</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2" data-bind="stats.satisfactionRate">98%</div>
+                    <div class="text-blue-200">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Testimonials -->
+
+    <!-- @COMPONENT: Newsletter Integration Mockup -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    <i class="fas fa-paper-plane mr-3 text-secondary"></i>
+                    Email Newsletter Integration
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    See how your personalized recommendations will look in your inbox every week.
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <!-- Email Preview -->
+                <div class="bg-gray-100 rounded-2xl p-8 shadow-xl">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <!-- Email Header -->
+                        <div class="bg-primary text-white p-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-envelope-open-text text-2xl"></i>
+                                    <span class="text-xl font-bold">DiscoverMail Weekly</span>
+                                </div>
+                                <span class="text-blue-200 text-sm">March 15, 2024</span>
+                            </div>
+                            <p class="mt-2 text-blue-100">Your personalized newsletter recommendations</p>
+                        </div>
+
+                        <!-- Email Content -->
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">Hi Sarah! 👋</h3>
+                            <p class="text-gray-600 mb-6">Based on your interests in <span class="font-medium text-secondary">Design</span> and <span class="font-medium text-accent">Lifestyle</span>, here are this week's top recommendations:</p>
+
+                            <!-- Newsletter Recommendations in Email -->
+                            <div class="space-y-4">
+                                <div class="border border-gray-200 rounded-lg p-4 hover:border-primary transition-colors">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-16 h-16 bg-gradient-to-r from-purple-400 to-pink-400 rounded-lg flex items-center justify-center text-white font-bold">
+                                            DW
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-900">Design Weekly</h4>
+                                            <p class="text-sm text-gray-600 mb-2">Latest design trends and tools for creators</p>
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center space-x-1 text-yellow-400 text-sm">
+                                                    <i class="fas fa-star"></i>
+                                                    <span class="text-gray-600">4.9 • 50K subscribers</span>
+                                                </div>
+                                                <button class="text-primary hover:underline text-sm font-medium">
+                                                    Subscribe →
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-lg p-4 hover:border-primary transition-colors">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-blue-400 rounded-lg flex items-center justify-center text-white font-bold">
+                                            WW
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-900">Wanderlust Weekly</h4>
+                                            <p class="text-sm text-gray-600 mb-2">Travel tips and hidden gems worldwide</p>
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center space-x-1 text-yellow-400 text-sm">
+                                                    <i class="fas fa-star"></i>
+                                                    <span class="text-gray-600">4.7 • 32K subscribers</span>
+                                                </div>
+                                                <button class="text-primary hover:underline text-sm font-medium">
+                                                    Subscribe →
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-6 border-t border-gray-200 text-center">
+                                <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                                    View All Recommendations
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Email Footer -->
+                        <div class="bg-gray-50 p-4 text-center text-sm text-gray-600">
+                            <p>You're receiving this because you subscribed to DiscoverMail recommendations.</p>
+                            <div class="mt-2 space-x-4">
+                                <a href="#" class="text-primary hover:underline">Update Preferences</a>
+                                <a href="#" class="text-gray-500 hover:underline">Unsubscribe</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Frequency Options -->
+                <div class="mt-8 bg-gray-50 rounded-xl p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4 text-center">Choose Your Email Frequency</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <button class="p-4 bg-white border-2 border-primary rounded-lg hover:bg-blue-50 transition-colors" data-event="click:setFrequency" data-value="weekly">
+                            <i class="fas fa-calendar-week text-primary text-xl mb-2"></i>
+                            <p class="font-medium text-gray-900">Weekly</p>
+                            <p class="text-sm text-gray-600">Every Monday</p>
+                        </button>
+                        <button class="p-4 bg-white border-2 border-gray-200 rounded-lg hover:bg-gray-50 transition-colors" data-event="click:setFrequency" data-value="biweekly">
+                            <i class="fas fa-calendar-alt text-gray-400 text-xl mb-2"></i>
+                            <p class="font-medium text-gray-900">Bi-weekly</p>
+                            <p class="text-sm text-gray-600">Every other Monday</p>
+                        </button>
+                        <button class="p-4 bg-white border-2 border-gray-200 rounded-lg hover:bg-gray-50 transition-colors" data-event="click:setFrequency" data-value="monthly">
+                            <i class="fas fa-calendar text-gray-400 text-xl mb-2"></i>
+                            <p class="font-medium text-gray-900">Monthly</p>
+                            <p class="text-sm text-gray-600">First Monday of month</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Newsletter Integration Mockup -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-envelope-open-text text-2xl text-primary"></i>
+                        <span class="text-xl font-bold">DiscoverMail</span>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed max-w-md">
+                        The ultimate platform for discovering personalized newsletter recommendations based on your interests. Join thousands who trust our curated selections.
+                    </p>
+                    <div class="flex items-center space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Platform</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">How it Works</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">For Publishers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Categories</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Top Newsletters</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    &copy; 2024 DiscoverMail. All rights reserved. Made with <i class="fas fa-heart text-red-500"></i> for newsletter enthusiasts.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // TODO: Implement preference selection logic
+            // TODO: Implement newsletter subscription functionality
+            // TODO: Implement review submission and rating system
+            // TODO: Implement search and filtering functionality
+            // TODO: Implement email newsletter integration
+            // TODO: Add form validation for all user inputs
+            // TODO: Implement favorite newsletters functionality
+            // TODO: Add loading states for async operations
+            
+            // Mock interaction handlers for demonstration
+            document.addEventListener('DOMContentLoaded', function() {
+                // Preference selection demo
+                const preferenceButtons = document.querySelectorAll('[data-event*="togglePreference"]');
+                preferenceButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        this.classList.toggle('bg-primary');
+                        this.classList.toggle('text-white');
+                        this.classList.toggle('border-primary');
+                        this.classList.toggle('bg-gray-50');
+                        
+                        const icon = this.querySelector('i');
+                        const title = this.querySelector('h3');
+                        const desc = this.querySelector('p');
+                        
+                        if (this.classList.contains('bg-primary')) {
+                            icon.classList.remove('text-primary', 'group-hover:text-white');
+                            icon.classList.add('text-white');
+                            title.classList.remove('text-gray-900', 'group-hover:text-white');
+                            title.classList.add('text-white');
+                            desc.classList.remove('text-gray-600', 'group-hover:text-white/80');
+                            desc.classList.add('text-white/80');
+                        } else {
+                            icon.classList.add('text-primary', 'group-hover:text-white');
+                            icon.classList.remove('text-white');
+                            title.classList.add('text-gray-900', 'group-hover:text-white');
+                            title.classList.remove('text-white');
+                            desc.classList.add('text-gray-600', 'group-hover:text-white/80');
+                            desc.classList.remove('text-white/80');
+                        }
+                    });
+                });
+
+                // Star rating demo
+                const starButtons = document.querySelectorAll('[data-event*="setRating"]');
+                starButtons.forEach((button, index) => {
+                    button.addEventListener('click', function() {
+                        const rating = parseInt(this.dataset.value);
+                        const ratingText = this.parentElement.querySelector('span');
+                        ratingText.textContent = `${rating} out of 5 stars`;
+                        
+                        // Update all stars
+                        starButtons.forEach((star, starIndex) => {
+                            const starIcon = star.querySelector('i');
+                            if (starIndex < rating) {
+                                starIcon.classList.remove('far', 'text-gray-300');
+                                starIcon.classList.add('fas', 'text-yellow-400');
+                            } else {
+                                starIcon.classList.add('far', 'text-gray-300');
+                                starIcon.classList.remove('fas', 'text-yellow-400');
+                            }
+                        });
+                    });
+                });
+
+                // Email frequency selection demo
+                const frequencyButtons = document.querySelectorAll('[data-event*="setFrequency"]');
+                frequencyButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        frequencyButtons.forEach(btn => {
+                            btn.classList.remove('border-primary', 'bg-blue-50');
+                            btn.classList.add('border-gray-200');
+                            btn.querySelector('i').classList.remove('text-primary');
+                            btn.querySelector('i').classList.add('text-gray-400');
+                        });
+                        
+                        this.classList.add('border-primary', 'bg-blue-50');
+                        this.classList.remove('border-gray-200');
+                        this.querySelector('i').classList.add('text-primary');
+                        this.querySelector('i').classList.remove('text-gray-400');
+                    });
+                });
+
+                // Favorite toggle demo
+                const favoriteButtons = document.querySelectorAll('[data-event*="toggleFavorite"]');
+                favoriteButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const icon = this.querySelector('i');
+                        if (icon.classList.contains('far')) {
+                            icon.classList.remove('far', 'fa-heart');
+                            icon.classList.add('fas', 'fa-heart');
+                            this.classList.remove('text-gray-400', 'hover:text-red-500');
+                            this.classList.add('text-red-500', 'hover:text-red-600');
+                        } else {
+                            icon.classList.add('far', 'fa-heart');
+                            icon.classList.remove('fas', 'fa-heart');
+                            this.classList.add('text-gray-400', 'hover:text-red-500');
+                            this.classList.remove('text-red-500', 'hover:text-red-600');
+                        }
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

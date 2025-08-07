@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
@@ -82,6 +83,27 @@ export default function HeroSection() {
                 We respect your privacy. Unsubscribe at any time.
               </p>
             </form>
+            
+            <div className="mt-8 pt-6 border-t border-white/20">
+              <p className="text-sm text-blue-100 mb-4">Or explore our platform:</p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Link href="/discover">
+                  <Button variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20">
+                    <i className="fas fa-compass mr-2"></i>Discover Newsletters
+                  </Button>
+                </Link>
+                <Link href="/categories">
+                  <Button variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20">
+                    <i className="fas fa-th-large mr-2"></i>Browse Categories
+                  </Button>
+                </Link>
+                <Link href="/reviews">
+                  <Button variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20">
+                    <i className="fas fa-star mr-2"></i>Read Reviews
+                  </Button>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </div>

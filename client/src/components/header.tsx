@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -14,16 +15,16 @@ export default function Header({ searchQuery, onSearchChange }: HeaderProps) {
     <header className="bg-white shadow-sm border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center space-x-2">
+          <Link href="/" className="flex items-center space-x-2">
             <i className="fas fa-envelope-open-text text-2xl text-primary"></i>
             <span className="text-xl font-bold text-gray-900">DiscoverMail</span>
-          </div>
+          </Link>
           
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-gray-600 hover:text-primary transition-colors">Discover</a>
-            <a href="#" className="text-gray-600 hover:text-primary transition-colors">Categories</a>
-            <a href="#" className="text-gray-600 hover:text-primary transition-colors">Reviews</a>
-            <a href="#" className="text-gray-600 hover:text-primary transition-colors">About</a>
+            <Link href="/discover" className="text-gray-600 hover:text-primary transition-colors">Discover</Link>
+            <Link href="/categories" className="text-gray-600 hover:text-primary transition-colors">Categories</Link>
+            <Link href="/reviews" className="text-gray-600 hover:text-primary transition-colors">Reviews</Link>
+            <Link href="/about" className="text-gray-600 hover:text-primary transition-colors">About</Link>
           </nav>
           
           <div className="flex items-center space-x-4">

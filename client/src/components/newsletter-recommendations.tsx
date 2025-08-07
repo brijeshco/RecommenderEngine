@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
 import { Newsletter } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -239,6 +240,14 @@ export default function NewsletterRecommendations({
                       </div>
 
                       <div className="flex items-center space-x-3">
+                        <Link href={`/newsletter/${newsletter.id}`} className="flex-1">
+                          <Button
+                            variant="outline"
+                            className="w-full border-primary text-primary hover:bg-primary hover:text-white font-medium"
+                          >
+                            <i className="fas fa-eye mr-2"></i>View Details
+                          </Button>
+                        </Link>
                         <Button
                           onClick={() => subscribeToNewsletter(newsletter)}
                           className="flex-1 bg-primary text-white hover:bg-blue-700 font-medium"
